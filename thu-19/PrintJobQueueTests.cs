@@ -12,10 +12,8 @@ public class PrintJobQueueTests
   {
     _printJobQueue.AddJob("first");
     _printJobQueue.AddJob("second");
-
-    _printJobQueue.ProcessNext();
-
-    Assert.Equal(_printJobQueue.ProcessNext(), "second");
+    Assert.Equal("first", _printJobQueue.ProcessNext());
+    Assert.Equal("second", _printJobQueue.ProcessNext());
 
   }
 
@@ -32,5 +30,17 @@ public class PrintJobQueueTests
   public void PrintJobQueue_ShouldRejectInvalidNames(string? invalidString)
   {
     Assert.Throws<ArgumentException>(() => _printJobQueue.AddJob(invalidString));
+  }
+
+  [Fact]
+  public void PrintJobQueue_PendingCount_CountsWell()
+  {
+    Assert.Equal(0, _printJobQueue.PendingCount);
+
+    _printJobQueue.AddJob("Report.pdf");
+    Assert.Equal(1, _printJobQueue.PendingCount);
+
+    _printJobQueue.ProcessNext();
+    Assert.Equal(0, _printJobQueue.PendingCount);
   }
 }
