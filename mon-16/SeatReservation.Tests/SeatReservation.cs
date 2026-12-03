@@ -11,16 +11,16 @@ public class SeatReservation
 
     public bool ReserveSeat(int seatNumber)
     {
-        if(seatNumber <= 0  || seatNumber > _reservedSeats.Count())
-            throw new ArgumentOutOfRangeException("The desired seat number is out of range!");
-        if(_reservedSeats[seatNumber-1])
+        if (seatNumber <= 0 || seatNumber > _reservedSeats.Length)
+            throw new ArgumentOutOfRangeException(nameof(seatNumber), seatNumber, "The desired seat number is out of range!");
+        if (_reservedSeats[seatNumber - 1])
             return false;
-        _reservedSeats[seatNumber-1] = true;
+        _reservedSeats[seatNumber - 1] = true;
         return true;
     }
 
     public int GetAvailableSeatCount()
     {
-        return _reservedSeats.Where(seat => !seat).Count();
+        return _reservedSeats.Count(seat => !seat);
     }
 }
