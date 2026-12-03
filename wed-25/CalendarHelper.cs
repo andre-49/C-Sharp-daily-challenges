@@ -3,7 +3,7 @@ public static class CalendarHelper
   public static int GetDaysInMonth(int month, int year)
   {
     if (month < 1 || month > 12)
-      throw new ArgumentOutOfRangeException();
+      throw new ArgumentOutOfRangeException(nameof(month), month, "Month must be between 1 and 12.");
     ArgumentOutOfRangeException.ThrowIfLessThan(year, 1);
     bool isLeapYear = year switch
     {
@@ -12,13 +12,11 @@ public static class CalendarHelper
       _ when year % 4 == 0 => true,
       _ => false
     };
-
-    int[] longMonths = [1, 3, 5, 7, 8, 10, 12];
-    int[] shortMonths = [4, 6, 9, 11];
-    if (longMonths.Contains(month)) return 31;
-    if (shortMonths.Contains(month)) return 30;
-    if (isLeapYear) return 29;
-    return 28;
-
+    return month switch
+    {
+      1 or 3 or 5 or 7 or 8 or 10 or 12 => 31,
+      4 or 6 or 9 or 11 => 30,
+      2 => isLeapYear ? 29 : 28
+    };
   }
 }
